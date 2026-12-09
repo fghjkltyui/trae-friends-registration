@@ -158,7 +158,7 @@
       <div class="play-note" id="playNote" aria-live="polite">先 n 后 l，循环 5 遍</div>
     </div>
     <div class="nav-row"><button class="btn ghost small" id="prevPair">上一组</button><button class="btn ghost small" id="randPair">随机一组</button><button class="btn ghost small" id="nextPair">下一组</button></div>
-    <div class="audio-note">发音已随站点内置，不依赖手机语音包。首次播放若无声，请关闭手机静音模式、调高媒体音量，并保持页面在前台。</div>
+    <div class="audio-note">示范音为标准普通话语音库预生成的专业音频，已随站点内置，不依赖手机语音包。首次播放若无声，请关闭手机静音模式、调高媒体音量，并保持页面在前台。</div>
   </section>
 
   <section class="view" id="view-follow">
@@ -237,7 +237,7 @@
   var $=function(id){return document.getElementById(id);};
   var cardN=$('cardN'),cardL=$('cardL'),playBtn=$('playBtn'),playBtnText=$('playBtnText'),playNote=$('playNote');
   var reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function audioUrl(pairIndex,side){return 'audio/p'+String(pairIndex+1).padStart(2,'0')+'-'+side+'.mp3';}
+  function audioUrl(pairIndex,side){return 'audio/p'+String(pairIndex+1).padStart(2,'0')+'-'+side+'.mp3?v=2';}
   function pinyinTail(p){var m=/^[nl](.*)$/i.exec(p);return m?m[1]:p;}
   function wait(ms){return new Promise(function(resolve){setTimeout(resolve,ms);});}
   function updatePlayNote(){if(!state.playing){playNote.classList.remove('error');playNote.textContent='先 n 后 l，循环 '+state.count+' 遍';}}
