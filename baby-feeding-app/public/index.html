@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F3EB">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>小宝喂养 · 喂养记录</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="appbar">
+    <div class="appbar-title">
+      <h1 id="babyTitle">小宝喂养</h1>
+      <p id="babySub">18 天 · 我们家</p>
+    </div>
+    <button class="pill-status off" id="syncPill" type="button" aria-label="同步状态">
+      <span class="dot"></span><span id="syncPillText">未同步</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ============ 今日 ============ -->
+    <section class="page" id="page-today">
+      <div class="card hello">
+        <div class="hello-text">
+          <p class="hello-line" id="greetingLine">早上好，<em>爸爸</em></p>
+          <div class="mini-tags">
+            <span id="tagAge">18 天</span>
+            <span id="tagFeeds">今天 0 顿</span>
+            <span id="tagMl">0 ml</span>
+          </div>
+        </div>
+        <div class="mascot" aria-hidden="true">
+          <svg viewBox="0 0 96 116" fill="none">
+            <ellipse cx="48" cy="107" rx="27" ry="5.5" fill="#E5D6BC" opacity=".55"/>
+            <rect x="37" y="6" width="22" height="14" rx="5" fill="#EFC489"/>
+            <rect x="41" y="18" width="14" height="7" rx="2.5" fill="#F9E8CD"/>
+            <path d="M27 35c0-8.5 6.5-13 21-13s21 4.5 21 13v48c0 12.5-8.5 21-21 21s-21-8.5-21-21V35Z" fill="#FFF8EC" stroke="#EFDDC1" stroke-width="2.2"/>
+            <path d="M29 70h38v13c0 9.5-7.5 17-19 17s-19-7.5-19-17V70Z" fill="#F8E5C2"/>
+            <path d="M29 70h38" stroke="#EBD3AC" stroke-width="2"/>
+            <circle cx="39" cy="49" r="2.6" fill="#5A4632"/>
+            <circle cx="57" cy="49" r="2.6" fill="#5A4632"/>
+            <circle cx="33" cy="56" r="4.2" fill="#F6B99E" opacity=".75"/>
+            <circle cx="63" cy="56" r="4.2" fill="#F6B99E" opacity=".75"/>
+            <path d="M42 56.5c1.8 2.6 4 3.9 6 3.9s4.2-1.3 6-3.9" stroke="#5A4632" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card ring-card">
+        <div class="ring">
+          <svg viewBox="0 0 132 132" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#E8913F"/>
+                <stop offset="100%" stop-color="#CF6826"/>
+              </linearGradient>
+            </defs>
+            <circle cx="66" cy="66" r="55" fill="none" stroke="#F0E9DC" stroke-width="13"/>
+            <circle id="ringFill" cx="66" cy="66" r="55" fill="none" stroke="url(#ringGrad)" stroke-width="13"
+                    stroke-linecap="round" stroke-dasharray="345.6" stroke-dashoffset="345.6" style="opacity:0"/>
+          </svg>
+          <div class="ring-center">
+            <span class="ring-num" id="ringTotal">0</span>
+            <span class="ring-goal" id="ringGoal">/ 600 ml</span>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="meta-row">
+            <span class="meta-label">距上一顿</span>
+            <strong class="meta-value" id="sinceLast">—</strong>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">下一顿</span>
+            <strong class="meta-value" id="nextTime">—</strong>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">距下一顿</span>
+            <strong class="meta-value" id="untilNext">—</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="card stat">
+          <strong id="statCount">0</strong>
+          <span>顿数</span>
+        </div>
+        <div class="card stat">
+          <strong id="statAvg">0</strong>
+          <span>平均每顿</span>
+        </div>
+        <div class="card stat">
+          <strong id="statRange" class="stat-range">480–600</strong>
+          <span>目标区间</span>
+        </div>
+      </div>
+
+      <div class="card next-card">
+        <p class="next-label">下一顿</p>
+        <div class="next-main">
+          <div>
+            <p class="next-time" id="nextBig">—</p>
+            <p class="next-sub" id="nextInterval">按 180 分钟间隔</p>
+          </div>
+          <div class="postpone-row">
+            <button class="postpone" data-min="10" type="button">推迟 10 分</button>
+            <button class="postpone" data-min="20" type="button">20 分</button>
+            <button class="postpone" data-min="30" type="button">30 分</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="banner" id="banner">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3.2 21 19.5a1.4 1.4 0 0 1-1.2 2.1H4.2A1.4 1.4 0 0 1 3 19.5L12 3.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M12 9.2v4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12" cy="17.4" r="1.1" fill="currentColor"/>
+        </svg>
+        <p id="bannerText">今天还没有记录，先记下第一顿吧</p>
+      </div>
+
+      <div class="card glance">
+        <div class="glance-head">
+          <h2>今天看一眼</h2>
+          <span class="glance-count" id="checkCount">0 / 3</span>
+        </div>
+        <div class="checklist" id="checklist"></div>
+        <p class="hint">先看尿布是否够 6 次、体重有没有掉；若持续偏少，建议咨询儿科医生。</p>
+      </div>
+
+      <div class="card list-card">
+        <div class="list-head">
+          <h2>今天的每一顿</h2>
+          <span id="todaySummary">0 顿 · 0 ml</span>
+        </div>
+        <ul class="rec-list" id="todayList"></ul>
+      </div>
+    </section>
+
+    <!-- ============ 历史 ============ -->
+    <section class="page" id="page-history" hidden>
+      <div class="week" id="weekStrip"></div>
+
+      <div class="card day-card">
+        <p class="day-title" id="dayTitle">今天 · 合计 0 ML</p>
+        <ul class="rec-list" id="historyList"></ul>
+      </div>
+
+      <div class="other-date">
+        <p class="other-label">选择其他日期</p>
+        <input class="date-input" type="date" id="datePicker">
+      </div>
+    </section>
+
+    <!-- ============ 我的 ============ -->
+    <section class="page" id="page-settings" hidden>
+      <div class="card profile-card">
+        <div class="section-head">
+          <h2>宝宝档案</h2>
+          <p>用于计算天数、目标区间和下一顿时间</p>
+        </div>
+        <div class="field">
+          <label for="profileName">宝宝小名</label>
+          <input id="profileName" type="text" autocomplete="off" maxlength="12">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="profileBirth">出生日期</label>
+            <input id="profileBirth" type="date">
+          </div>
+          <div class="field">
+            <label for="profileWeight">出生体重 (kg)</label>
+            <input id="profileWeight" type="number" step="0.1" min="1" max="12" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="profileGoal">每日目标 (ml)</label>
+            <input id="profileGoal" type="number" step="10" min="60" max="2000" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="profileInterval">喂养间隔 (分钟)</label>
+            <input id="profileInterval" type="number" step="10" min="60" max="360" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field">
+          <label for="profileCaregiver">照护者称呼</label>
+          <input id="profileCaregiver" type="text" autocomplete="off" maxlength="10">
+        </div>
+        <button class="primary" id="saveProfile" type="button">保存档案</button>
+        <p class="hint center">改体重或出生时刻后，今日目标与下一顿会立刻重算</p>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h2>多设备同步（可选）</h2>
+        </div>
+        <div class="row-between">
+          <span class="row-label">状态</span>
+          <span class="pill-status off" id="syncStatePill">
+            <span class="dot"></span><span id="syncStateText">未同步</span>
+          </span>
+        </div>
+        <div class="field">
+          <label for="familyKey">家庭密钥（等同于家庭密码，抄好）</label>
+          <input id="familyKey" type="text" autocomplete="off" spellcheck="false" placeholder="还没有生成 · 粘贴密钥可加入">
+        </div>
+        <div class="btn-row two">
+          <button class="soft-btn" id="btnNewFamily" type="button">新建家庭</button>
+          <button class="soft-btn" id="btnJoinFamily" type="button">加入家庭</button>
+          <button class="soft-btn" id="btnCopyKey" type="button">复制密钥</button>
+          <button class="soft-btn" id="btnSyncNow" type="button">立即同步</button>
+        </div>
+        <p class="hint center">在另一台设备粘贴同一串密钥即可加入；记录实时同步到云端，服务重启后由在线设备自动补传</p>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <h2 class="row-title">到点通知</h2>
+            <p class="row-sub">下一顿到点提醒你</p>
+          </div>
+          <button class="switch" id="notifyToggle" type="button" role="switch" aria-checked="false" aria-label="到点通知">
+            <span class="knob"></span>
+          </button>
+        </div>
+        <button class="ghost-btn" id="btnTestNotify" type="button">发一条测试通知</button>
+        <p class="hint center">通知由服务端在到点时下发；已记录过的那一顿会自动取消，不会重复提醒。iOS 需先“添加到主屏幕”再开启</p>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <h2 class="row-title">祖辈模式</h2>
+            <p class="row-sub">更大的字和按钮</p>
+          </div>
+          <button class="switch" id="elderToggle" type="button" role="switch" aria-checked="false" aria-label="祖辈模式">
+            <span class="knob"></span>
+          </button>
+        </div>
+      </div>
+
+      <p class="footnote">记录同步到云端，同时保留在这台设备</p>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="主导航">
+    <button class="tab active" data-tab="today" type="button">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="4" y="4" width="6.4" height="6.4" rx="2" stroke="currentColor" stroke-width="1.8"/>
+        <rect x="13.6" y="4" width="6.4" height="6.4" rx="2" stroke="currentColor" stroke-width="1.8"/>
+        <rect x="4" y="13.6" width="6.4" height="6.4" rx="2" stroke="currentColor" stroke-width="1.8"/>
+        <rect x="13.6" y="13.6" width="6.4" height="6.4" rx="2" stroke="currentColor" stroke-width="1.8"/>
+      </svg>
+      <span>今日</span>
+    </button>
+    <button class="tab" data-tab="history" type="button">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="3.6" y="5.2" width="16.8" height="15" rx="3.4" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M3.6 10h16.8" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M8.2 3.6v3M15.8 3.6v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>历史</span>
+    </button>
+    <button class="tab" data-tab="settings" type="button">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 8h10M18 8h2M4 16h2M10 16h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="16" cy="8" r="2.4" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="8" cy="16" r="2.4" stroke="currentColor" stroke-width="1.8"/>
+      </svg>
+      <span>我的</span>
+    </button>
+  </nav>
+
+  <button class="fab" id="fab" type="button" aria-label="记录这一顿">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 5.5v13M5.5 12h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <div>
+        <p class="kicker">快速记录</p>
+        <h2 id="sheetTitle">这一顿</h2>
+      </div>
+      <button class="close-btn" id="sheetClose" type="button" aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="amount-display">
+      <span id="sheetAmount">90</span><span class="amount-unit">ml</span>
+    </div>
+
+    <div class="amount-chips" id="amountChips">
+      <button data-ml="30" type="button">30</button>
+      <button data-ml="60" type="button">60</button>
+      <button data-ml="90" type="button">90</button>
+      <button data-ml="120" type="button">120</button>
+    </div>
+
+    <div class="stepper">
+      <button data-step="-10" type="button">− 10</button>
+      <button data-step="10" type="button">+ 10</button>
+    </div>
+
+    <div class="sheet-line"></div>
+
+    <div class="time-row">
+      <div class="time-now">
+        <p class="kicker">时间</p>
+        <strong id="sheetTime">09:10</strong>
+      </div>
+      <div class="time-chips" id="timeChips">
+        <button data-offset="0" class="active" type="button">现在</button>
+        <button data-offset="-15" type="button">−15</button>
+        <button data-offset="-30" type="button">−30</button>
+        <button data-offset="custom" type="button">补记</button>
+      </div>
+    </div>
+
+    <div class="custom-time-row" id="customTimeRow">
+      <label for="customTime">补记时间</label>
+      <input type="time" id="customTime" aria-label="补记时间">
+    </div>
+
+    <button class="primary sheet-save" id="saveFeed" type="button">记下了 · 90 ml</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastAction" type="button" hidden></button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
