@@ -77,6 +77,64 @@
   .play-note.error,.hint.warn{color:#a34428}
   .nav-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:12px}
   .audio-note{margin-top:12px;font-size:11.5px;color:#756b57;background:#f8f2e7;border:1px solid #e9dfca;border-radius:12px;padding:9px 12px;line-height:1.65}
+  .demo-block{margin-top:14px;padding:14px}
+  .demo-block .block-head{margin-bottom:10px}
+  .demo-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px}
+  .demo-tabs button{border:1.5px solid var(--line);background:#fffdf9;border-radius:12px;padding:9px 6px;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer;transition:.15s;letter-spacing:.02em}
+  .demo-tabs button.on[data-demo="n"]{background:var(--n-soft);border-color:#8cc3c6;color:var(--n)}
+  .demo-tabs button.on[data-demo="l"]{background:var(--l-soft);border-color:#eab09b;color:var(--l)}
+  .demo-stage{border-radius:18px;border:1.5px solid #d9e8e4;background:linear-gradient(180deg,#f2faf8,#fffdf9);padding:2px 2px 0;transition:border-color .3s,background .3s}
+  .demo-block.m-l .demo-stage{border-color:#f0d9c8;background:linear-gradient(180deg,#fdf4ec,#fffdf9)}
+  .demo-svg{display:block;width:100%;height:auto;overflow:visible}
+  .dm-face{fill:#fdf2e4;stroke:#c8a583;stroke-width:3.5;stroke-linejoin:round}
+  .dm-cavity{fill:#8c4646}
+  .dm-nasal{fill:#dff1f7;stroke:#9dc8d7;stroke-width:2;transition:fill .3s}
+  .dm-palate{fill:#f6e3ca;stroke:#c8a583;stroke-width:3.5;stroke-linejoin:round}
+  .dm-teeth{fill:#fffdf6;stroke:#d5c6ab;stroke-width:2}
+  .dm-lips{fill:#f2a49c;stroke:#cf7c72;stroke-width:2.5;stroke-linejoin:round}
+  .dm-tongue{fill:#ea7d83;stroke:#c2515c;stroke-width:3.5;stroke-linejoin:round;transform-box:fill-box;transform-origin:8% 92%}
+  .dm-velum{fill:#f7cbb7;stroke:#c98a72;stroke-width:2.5;transform-box:fill-box;transform-origin:100% 0%;transition:transform .35s ease}
+  .dm-uvula{fill:#f7cbb7;stroke:#c98a72;stroke-width:2}
+  .dm-label{font-size:12.5px;fill:#5f5849;font-weight:800;paint-order:stroke;stroke:#fffdf9;stroke-width:3.5px;stroke-linejoin:round}
+  .dm-air-label{font-size:12.5px;font-weight:800;fill:#1f9bb4;paint-order:stroke;stroke:#fffdf9;stroke-width:3px}
+  .m-l .dm-air-label{fill:#d9502e}
+  .dm-leader{stroke:#c8bca5;stroke-width:1.2;stroke-dasharray:2 3;fill:none}
+  .dm-air{fill:none;stroke-width:4.4;stroke-linecap:round;stroke-dasharray:1 9;opacity:0;transition:opacity .25s}
+  .dm-air-nasal{stroke:#1f9bb4}
+  .dm-air-oral{stroke:#d9502e}
+  .dm-arrow{opacity:0;transition:opacity .25s}
+  .dm-arrow-n{fill:#1f9bb4}
+  .dm-arrow-l{fill:#d9502e}
+  .only-l,.only-n{display:none}
+  .m-l .only-l,.m-n .only-n{display:inline}
+  .dm-contact{fill:none;stroke:#e0a63f;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
+  .m-n .dm-nasal{fill:#bfe8f5}
+  .m-n .dm-air-nasal,.m-n .dm-arrow-n{opacity:.95;animation:dmFlow 1.2s linear infinite}
+  .m-l .dm-air-oral,.m-l .dm-arrow-l{opacity:.95;animation:dmFlow 1s linear infinite}
+  .m-n .dm-contact{animation:dmRing 3.2s ease-in-out infinite}
+  .m-n .dm-tongue{animation:dmTongueN 3.2s ease-in-out infinite}
+  .m-l .dm-tongue{animation:dmTongueL 2.4s ease-in-out infinite}
+  .m-n .dm-velum{transform:rotate(-6deg)}
+  .m-l .dm-velum{transform:rotate(42deg)}
+  .demo-caption{font-size:13.5px;line-height:1.65;text-align:center;color:#57534a;padding:10px 8px 0;min-height:46px}
+  .demo-caption b{color:var(--ink);font-weight:800}
+  .demo-dots{display:flex;justify-content:center;gap:6px;margin:6px 0 10px}
+  .demo-dots i{width:6px;height:6px;border-radius:50%;background:#d8ccb5;transition:.25s}
+  .demo-dots i.on{width:18px;border-radius:3px;background:var(--n)}
+  .demo-block.m-l .demo-dots i.on{background:var(--l)}
+  .demo-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .demo-btns .btn{font-size:12px;padding:9px 8px;border-radius:12px}
+  .demo-btns .n-listen{color:var(--n);border-color:#cfe3de;background:#f6fbf9}
+  .demo-btns .l-listen{color:var(--l);border-color:#efd5c8;background:#fdf5f0}
+  .demo-legend{font-size:11px;color:var(--muted);text-align:center;margin-top:9px;line-height:1.7}
+  .demo-legend i{display:inline-block;width:14px;height:0;border-top:3px dotted;vertical-align:middle;margin:0 3px 0 6px}
+  .demo-legend i.n{border-color:#1f9bb4}
+  .demo-legend i.l{border-color:#d9502e}
+  @keyframes dmFlow{to{stroke-dashoffset:-30}}
+  @keyframes dmTongueN{0%,12%{transform:rotate(0)}28%,78%{transform:rotate(-11deg)}94%,100%{transform:rotate(0)}}
+  @keyframes dmTongueL{0%,8%{transform:rotate(-11deg)}30%,52%{transform:rotate(0)}74%,100%{transform:rotate(-11deg)}}
+  @keyframes dmRing{0%,14%{opacity:0;transform:scale(.5)}32%,72%{opacity:.95;transform:scale(1)}88%,100%{opacity:0;transform:scale(1.3)}}
+  @media (prefers-reduced-motion:reduce){.dm-tongue,.dm-contact,.dm-air,.dm-arrow{animation:none!important}.m-n .dm-tongue{transform:rotate(-11deg)}.m-n .dm-air-nasal,.m-n .dm-arrow-n,.m-l .dm-air-oral,.m-l .dm-arrow-l{opacity:.95}}
   .follow-card{background:var(--card);border:1.5px solid var(--line);border-radius:26px;padding:22px 18px 20px;box-shadow:var(--shadow-lg);text-align:center}
   .mini-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;padding:3px 10px;border-radius:999px;font-family:"Helvetica Neue",Arial,sans-serif}
   .mini-tag.n{background:var(--n-soft);color:var(--n)}.mini-tag.l{background:var(--l-soft);color:var(--l)}
@@ -156,6 +214,56 @@
       <div class="ctrl-row" style="margin-bottom:14px"><span class="ctrl-label">语速</span><div class="seg" id="rateSeg" role="group" aria-label="语速"><button data-rate="0.5">0.5x</button><button data-rate="0.75">0.75x</button><button data-rate="1" class="on">1.0x</button></div></div>
       <button class="btn primary" id="playBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg><span id="playBtnText">对比播放</span></button>
       <div class="play-note" id="playNote" aria-live="polite">先 n 后 l，循环 5 遍</div>
+    </div>
+    <div class="block demo-block m-n" id="demoBlock">
+      <div class="block-head"><span class="block-title">发音演示 · n / l 差在哪</span><span class="block-sub">跟着动画看 3 步</span></div>
+      <div class="demo-tabs" id="demoTabs" role="group" aria-label="选择 n 或 l 的演示">
+        <button data-demo="n" class="on" aria-pressed="true">n · 鼻音</button>
+        <button data-demo="l" aria-pressed="false">l · 边音</button>
+      </div>
+      <div class="demo-stage" id="demoStage">
+        <svg class="demo-svg" viewBox="0 0 360 250" role="img" aria-label="口腔侧面示意图：n 舌尖顶住上牙床、气从鼻子出；l 舌尖弹开、气从舌头两边出">
+          <path class="dm-face" d="M58 26C32 38 20 76 26 114c6 38 36 68 80 82 44 14 96 6 126-22 14-14 22-30 22-42l10-2c8-1 12-7 8-14l-18-6c8-4 14-11 14-18 0-8-8-14-18-16l8-14c6-12-2-22-14-25-20-5-42-8-62-11-40-6-86-14-124 0z"/>
+          <path class="dm-face" d="M246 82c12-5 29-1 37 8 5 6 1 12-7 12l-26-2z"/>
+          <ellipse cx="277" cy="96" rx="3.2" ry="2.2" fill="#c8a583"/>
+          <path class="dm-nasal" d="M110 64c32-14 82-16 118-10 26 4 44 14 54 26l-6 12c-12-10-30-16-52-20-34-6-74-4-102 6z"/>
+          <path class="dm-cavity" d="M142 92c38-6 80-2 110 10 8 3 11 10 9 18-4 16-27 26-55 28-32 2-58-8-68-26-6-12-4-24 4-30z"/>
+          <path class="dm-palate" d="M136 92c36-12 84-6 116 8l6 8c-36-10-76-12-106-6-8 2-14 0-16-4z"/>
+          <g class="dm-velum"><path d="M133 92c4 8 3 18-2 26-2 5-8 6-11 2 3-9 2-19-1-28z"/><ellipse class="dm-uvula" cx="128" cy="120" rx="3.4" ry="4.8"/></g>
+          <rect class="dm-teeth" x="250" y="100" width="16" height="16" rx="3"/>
+          <rect class="dm-teeth" x="250" y="132" width="16" height="13" rx="3"/>
+          <path class="dm-tongue" d="M134 162c24-18 62-30 98-40 12-4 20 2 17 11-3 9-15 15-33 20-26 7-52 17-70 25-10 5-18-6-12-16z"/>
+          <path class="dm-lips" d="M256 98c10-2 18 3 18 10 0 5-6 8-16 6z"/>
+          <path class="dm-lips" d="M256 132c10-2 18 3 18 10 0 5-6 8-16 6z"/>
+          <circle class="dm-contact only-n" cx="239" cy="108" r="9"/>
+          <g class="only-n">
+            <path class="dm-air dm-air-nasal" d="M126 66c42-10 86-8 120 2 16 5 26 13 34 22"/>
+            <path class="dm-air dm-air-nasal" d="M126 74c42-10 86-8 120 2 16 5 26 12 33 20"/>
+            <path class="dm-air dm-air-nasal" d="M126 82c42-10 86-8 120 2 14 5 24 10 31 17"/>
+            <path class="dm-arrow dm-arrow-n" d="M274 85l16 8-16 7z"/>
+            <text class="dm-air-label" x="296" y="97">气走鼻子</text>
+          </g>
+          <g class="only-l">
+            <path class="dm-air dm-air-oral" d="M120 102c46-4 92 2 128 12"/>
+            <path class="dm-air dm-air-oral" d="M120 176c48-2 100-16 134-36"/>
+            <path class="dm-arrow dm-arrow-l" d="M246 107l17 7-16 7z"/>
+            <path class="dm-arrow dm-arrow-l" d="M248 131l17 7-16 7z"/>
+            <text class="dm-air-label" x="296" y="150">气走两边</text>
+          </g>
+          <path class="dm-leader" d="M92 24l26 36"/>
+          <path class="dm-leader" d="M52 166l70-52"/>
+          <path class="dm-leader" d="M296 60l-40 42"/>
+          <path class="dm-leader" d="M196 224l44-84"/>
+          <text class="dm-label" x="40" y="20">鼻子</text>
+          <text class="dm-label" x="26" y="172">小舌头</text>
+          <text class="dm-label" x="298" y="56">上牙床</text>
+          <text class="dm-label" x="148" y="238">舌尖</text>
+        </svg>
+      </div>
+      <p class="demo-caption" id="demoCaption" aria-live="polite"></p>
+      <div class="demo-dots" id="demoDots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <div class="demo-btns"><button class="btn ghost small n-listen" id="demoPlayN">听本组 n</button><button class="btn ghost small l-listen" id="demoPlayL">听本组 l</button></div>
+      <p class="demo-legend"><i class="n"></i>气从鼻子走&nbsp;&nbsp;<i class="l"></i>气从舌头两边走</p>
     </div>
     <div class="nav-row"><button class="btn ghost small" id="prevPair">上一组</button><button class="btn ghost small" id="randPair">随机一组</button><button class="btn ghost small" id="nextPair">下一组</button></div>
     <div class="audio-note">示范音为标准普通话语音库预生成的专业音频，已随站点内置，不依赖手机语音包。首次播放若无声，请关闭手机静音模式、调高媒体音量，并保持页面在前台。</div>
@@ -277,6 +385,28 @@
   function goPair(delta){stopSpeech();state.pair=(state.pair+delta+PAIRS.length)%PAIRS.length;renderPair();}
   $('prevPair').addEventListener('click',function(){goPair(-1);});$('nextPair').addEventListener('click',function(){goPair(1);});
   $('randPair').addEventListener('click',function(){stopSpeech();var n=state.pair;while(n===state.pair&&PAIRS.length>1)n=Math.floor(Math.random()*PAIRS.length);state.pair=n;renderPair();});
+
+  // ===== 发音演示（小白版）=====
+  var demoSide='n',demoStep=0,demoTimer=null;
+  var DEMO_TEXT={
+    n:['<b>① 舌尖抬起</b>，轻轻顶住上牙床（牙齿后面那块）','<b>② 嘴巴被堵住</b>，气出不去，只好从鼻子走','<b>③ 开头就是「嗯～」</b>的鼻音，如「南、年、牛」'],
+    l:['<b>① 舌尖也先顶上</b>上牙床，和 n 一样','<b>② 舌尖快速一弹</b>，离开上牙床','<b>③ 气从舌头两边冲出来</b>，像「了～」，如「蓝、连、刘」']
+  };
+  function paintDemo(){
+    $('demoCaption').innerHTML=DEMO_TEXT[demoSide][demoStep];
+    Array.prototype.forEach.call($('demoDots').children,function(d,i){d.classList.toggle('on',i===demoStep);});
+    Array.prototype.forEach.call($('demoTabs').querySelectorAll('button'),function(b){var on=b.getAttribute('data-demo')===demoSide;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+  }
+  function cycleDemo(){if(demoTimer!==null)clearInterval(demoTimer);demoTimer=setInterval(function(){demoStep=(demoStep+1)%3;paintDemo();},2600);}
+  function setDemo(side){
+    demoSide=side;demoStep=0;
+    var block=$('demoBlock');block.classList.remove('m-n','m-l');void block.offsetWidth;block.classList.add('m-'+side);
+    paintDemo();cycleDemo();
+  }
+  $('demoTabs').addEventListener('click',function(e){var b=e.target.closest('button[data-demo]');if(b)setDemo(b.getAttribute('data-demo'));});
+  $('demoPlayN').addEventListener('click',function(){stopSpeech();playSingle('n');});
+  $('demoPlayL').addEventListener('click',function(){stopSpeech();playSingle('l');});
+  cycleDemo();paintDemo();
 
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition,recog=null,recognizing=false;
   function setMicState(listening){recognizing=listening;$('micBtn').classList.toggle('listening',listening);$('micText').textContent=listening?'正在听…':'点击跟读';$('micBtn').disabled=listening;}
