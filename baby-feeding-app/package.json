@@ -1,0 +1,13 @@
+{
+  "name": "baby-feeding-app",
+  "version": "3.0.0",
+  "private": true,
+  "description": "宝宝喂养记录 - 云端同步版",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}
