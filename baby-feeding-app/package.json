@@ -1,0 +1,13 @@
+{
+  "name": "baby-feeding-app",
+  "version": "1.1.0",
+  "private": true,
+  "description": "宝宝喂养记录：今日概览、历史记录、快速记录、宝宝档案、家庭密钥云端同步与到点闹钟提醒",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
